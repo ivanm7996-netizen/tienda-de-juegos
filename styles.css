@@ -9,7 +9,6 @@
 
 .header {
     background-color: #B22222;
-    box-shadow: 0 4px 12px rgba(178, 34, 34, 0.35);
     padding: 15px 30px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
@@ -21,6 +20,7 @@
 
 .barra {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     font-family: "Press Start 2P", cursive;
@@ -73,7 +73,8 @@ p {
 }
 
 .exhibir-productos {
-    width: 200px;
+    width: 100%;
+    max-width: 200px;
     background-color: #242424;
     border-radius: 12px;
     overflow: hidden;
@@ -87,8 +88,8 @@ p {
 }
 
 .exhibir-productos img {
-    width: 200px;
-    height: 260px;
+    width: 100%;
+    aspect-ratio: 10 / 13;
     object-fit: cover;
     display: block;
 }
@@ -104,4 +105,54 @@ p {
     padding: 25px;
     margin-top: 30px;
 
+}
+
+@media (max-width: 900px) {
+    .main {
+        padding: 25px 20px;
+    }
+
+    .contenedor-productos {
+        gap: 20px;
+    }
+
+    .barra li {
+        padding: 0 12px;
+    }
+
+    .barra a {
+        font-size: 0.85rem;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .header {
+        padding: 12px;
+    }
+
+    .barra {
+        gap: 12px;
+    }
+
+    .barra li {
+        padding: 0 5px;
+    }
+
+    .barra a {
+        font-size: 0.65rem;
+    }
+
+    .main {
+        padding: 15px;
+    }
+
+    .contenedor-productos {
+        gap: 15px;
+    }
+
+    h1,
+    h2 {
+        font-size: 1.3rem;
+    }
 }
