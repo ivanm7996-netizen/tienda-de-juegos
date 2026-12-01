@@ -71,13 +71,18 @@ h1 {
     height: auto;
 }
 
-.informacion-juego p:first-child {
+.informacion-juego {
+    width: 100%;
+    max-width: 600px;
+}
+
+.informacion-juego #plataforma {
     font-size: 0.9rem;
     color: #aaa;
     margin-bottom: 15px;
 }
 
-.informacion-juego p:nth-child(2) {
+.informacion-juego #descripcion {
     font-family: Arial, sans-serif;
     font-size: 1rem;
     color: #ddd;
@@ -85,7 +90,7 @@ h1 {
     margin-bottom: 20px;
 }
 
-.informacion-juego p:nth-child(3) {
+.informacion-juego #precio {
     font-family: 'Orbitron', sans-serif;
     font-size: 1.6rem;
     font-weight: bold;
@@ -102,11 +107,12 @@ h1 {
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, transform 0.3s;
 }
 
 #agregar:hover {
     background-color: #8B0000;
+    transform: scale(1.03);
 }
 
 

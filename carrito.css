@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+
+.header {
+    background-color: #B22222;
+    padding: 15px 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.header img {
+    width: 50px;
+    height: 50px;
+}
+
+.barra {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    font-family: "Press Start 2P", cursive;
+}
+
+.barra li {
+    list-style: none;
+    padding: 0 20px;
+}
+
+.barra a {
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #f7f4fa;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    gap: 30px;
+    background-color: #151515;
+    padding: 30px 40px;
+}
+
+.tarjetas {
+    flex: 3;
+}
+
+.tarjeta-producto {
+    width: 100%;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #242424;
+    border: 1px solid #383838;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
+
+}
+
+.tarjeta-producto img {
+    width: 100px;
+    height: 130px;
+    object-fit: contain;
+}
+
+.informacion-producto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.resumen-carrito {
+    flex: 1;
+    padding: 20px;
+    height: fit-content;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background-color: #242424;
+    border: 1px solid #383838;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.9);
+
+}
+
+#total {
+    font-family: "Orbitron", sans-serif;
+    color: #f7f4fa;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.tarjeta-producto button {
+    background-color: #383838;
+    color: #f7f4fa;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#vaciar {
+    background-color: #B22222;
+    color: #f7f4fa;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#pagar {
+    background-color: #E67E22;
+    color: #f7f4fa;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tarjeta-producto button:hover {
+    background-color: #505050;
+}
+
+#vaciar:hover {
+    background-color: #8f1b1b;
+}
+
+#pagar:hover {
+    background-color: #CA6F1E;
+}
+
+
+.footer {
+    background-color: #B22222;
+    padding: 25px;
+    margin-top: 30px;
+
+}
+
+
+
+@media (max-width: 900px) {
+    .main {
+        padding: 25px 20px;
+    }
+
+
+
+    .barra li {
+        padding: 0 12px;
+    }
+
+    .barra a {
+        font-size: 0.85rem;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+
+    .header {
+        padding: 12px;
+    }
+
+    .barra {
+        gap: 12px;
+    }
+
+    .barra li {
+        padding: 0 5px;
+    }
+
+    .barra a {
+        font-size: 0.65rem;
+    }
+
+    .main {
+        flex-direction: column;
+        padding: 15px;
+    }
+
+
+    h1,
+    h2 {
+        font-size: 1.3rem;
+    }
+}

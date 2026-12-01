@@ -1,40 +1,88 @@
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        cargarCarrito();
-});
-    // Agregar producto al carrito
-    var botonesAgregar =
-    document.getElementsByClassName('agregar-carrito');
-    for (var i = 0; i < botonesAgregar.length; i++) {
-        botonesAgregar[i].addEventListener('click', agregarProducto);
-}
-    // Vaciar carrito
-    document.getElementById('vaciar-carrito').addEventListener('click',
-    function() {
-        localStorage.removeItem('carrito');
-    cargarCarrito();
-});
-    function agregarProducto(event) {
-var producto = {
-        id: event.target.getAttribute('data-id'),
-    nombre: event.target.getAttribute('data-nombre'),
-    precio: event.target.getAttribute('data-precio')
-};
-    var carrito = JSON.parse(localStorage.getItem('carrito')) || [];
-    carrito.push(producto);
-    localStorage.setItem('carrito', JSON.stringify(carrito));
-    cargarCarrito();
-}
-    function cargarCarrito() {
-var listaCarrito = document.getElementById('lista-carrito');
-    listaCarrito.innerHTML = '';
-    var carrito = JSON.parse(localStorage.getItem('carrito')) || [];
-    for (var i = 0; i < carrito.length; i++) {
-var producto = carrito[i];
+let carrito;
 
-    var li = document.createElement('li');
-    li.textContent = producto.nombre + ' - $' + producto.precio;
-    listaCarrito.appendChild(li);
+const pedido = localStorage.getItem("carrito");
+
+if (pedido) {
+    carrito = JSON.parse(pedido);
+} else {
+    carrito = [];
 }
+
+
+function calcularTotal() {
+    let sumaTotal = 0;
+
+    carrito.forEach(producto => {
+        sumaTotal += producto.precio * producto.cantidad;
+    });
+
+    document.getElementById("total").textContent = sumaTotal.toLocaleString("es-AR", {
+        style: "currency",
+        currency: "ARS",
+        maximumFractionDigits: 0
+    });
 }
-</script>
+
+const contenedor = document.querySelector(".tarjetas");
+
+carrito.forEach(producto => {
+    const tarjeta = document.createElement("div");
+    tarjeta.classList.add("tarjeta-producto");
+    contenedor.appendChild(tarjeta);
+    const imagen = document.createElement("img");
+    imagen.src = producto.imagen;
+    tarjeta.appendChild(imagen);
+    const subContenedor = document.createElement("div");
+    subContenedor.classList.add("informacion-producto");
+    tarjeta.appendChild(subContenedor);
+    const nombre = document.createElement("p");
+    nombre.textContent = producto.nombre;
+    subContenedor.appendChild(nombre);
+    const precio = document.createElement("p");
+    precio.textContent = producto.precio.toLocaleString("es-AR", {
+        style: "currency",
+        currency: "ARS",
+        maximumFractionDigits: 0
+    });
+    subContenedor.appendChild(precio);
+    const cantidad = document.createElement("p");
+    cantidad.textContent = producto.cantidad;
+    subContenedor.appendChild(cantidad);
+    const eliminar = document.createElement("button");
+    eliminar.textContent = "Eliminar";
+    tarjeta.appendChild(eliminar);
+
+
+    eliminar.addEventListener("click", function () {
+        if (producto.cantidad > 1) {
+            producto.cantidad--;
+            cantidad.textContent = producto.cantidad;
+
+        } else {
+
+            const indice = carrito.findIndex(juego => juego.id === producto.id);
+
+            carrito.splice(indice, 1);
+
+            tarjeta.remove();
+
+        }
+
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        calcularTotal()
+
+    });
+
+});
+
+calcularTotal()
+
+const vaciar = document.getElementById("vaciar");
+vaciar.addEventListener("click", function () {
+    carrito = [];
+    contenedor.innerHTML = "";
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+    calcularTotal()
+
+});
+

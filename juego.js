@@ -16,6 +16,37 @@ if (juego) {
         maximumFractionDigits: 0
     });
 
+    let carrito;
+    const boton = document.getElementById("agregar");
+    boton.addEventListener("click", function () {
+        const pedido = localStorage.getItem("carrito")
+        if (pedido) {
+
+            carrito = JSON.parse(pedido);
+
+        } else {
+            carrito = [];
+
+        }
+        const existe = carrito.find(juego => juego.id === id);
+        if (existe) {
+
+            existe.cantidad += 1;
+
+        } else {
+
+            carrito.push({
+                id: juego.id,
+                nombre: juego.nombre,
+                imagen: juego.imagen,
+                precio: juego.precio,
+                cantidad: 1
+            })
+        }
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+    });
+
+
 } else {
     console.log("No se encontro el juego");
 }
